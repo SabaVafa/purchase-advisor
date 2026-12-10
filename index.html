@@ -402,6 +402,10 @@
   .advisor__rec-thumb--img img{width:100%;height:100%;object-fit:contain;display:block}
   .advisor__rec-head{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
   .advisor__rec-badges{display:flex;flex-wrap:wrap;gap:5px}
+  /* Result-card pill (e.g. Zaunmontage: "im Zaun" / "am Zaun") — same colours as the summary chip, caption size.
+     Own row at the bottom-left of the card, aligned with the image's left edge; tighter gap above it. */
+  .advisor__rec-tag{align-self:flex-start;margin-top:-4px;white-space:nowrap;font-size:var(--text-caption);font-weight:600;letter-spacing:.02em;line-height:1.3;
+    color:var(--teal-700);background:var(--teal-100);border:1px solid var(--teal-10);border-radius:var(--r-pill);padding:2px 8px}
   .advisor__rec-sys{font-size:var(--text-caption);font-weight:500;letter-spacing:.02em;white-space:nowrap;
     color:var(--schwarz);background:var(--graphite-100);box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);border-radius:999px;padding:2px 9px}
   .advisor__rec-best{font-size:var(--text-caption);font-weight:600;text-transform:uppercase;letter-spacing:.04em;
@@ -1454,6 +1458,8 @@
     else if(a.combo&&a.combo!=="none"&&a.fach&&(+a.fach>2))hint="Briefkästen mit Klingel/Sprechanlage bieten wir vor allem für 1–2 Parteien. Für mehr Parteien wählen Sie „Eigenständiger Briefkasten“ oder unsere Sprechanlagen.";
     return emptyCard(hint);
   }
+  /* Zaunmontage result cards: pill shows how each model goes on the fence */
+  function bkRecTag(p,a){ if(!a||a.bauform!=="zaun") return ""; return p.bauform==="zaun"?"im Zaun":(p.zaunpick?"am Zaun":""); }
   function bkResultNote(a){
     if(a.bauform==="zaun")return '<div class="advisor__note"><svg class="advisor__note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>Emma und Emma&nbsp;2 werden in den Zaun eingebaut – die Befestigung ist dabei. 39 weitere Briefkästen montieren Sie am Zaun: Wählen Sie dafür auf der Produktseite im Konfigurator die <strong>Zaunbefestigung</strong> (gegen Aufpreis).</span></div>';
     return "";
@@ -1583,7 +1589,7 @@
       barSub:"Beantworten Sie ein paar kurze Fragen – der Berater empfiehlt Ihnen den passenden Briefkasten.",
       products:BK_PRODUCTS,steps:BK_STEPS,order:BK_ORDER,relaxKeys:["bauform","fach","combo"],
       imgPlaceholder:"metzler-briefkasten-unterputz-personalisiert-mit-gravur-edelstahl-namensschild-hugo-2.webp",
-      matches:bkMatches,score:bkScore,optState:tkOptState,summaryChips:bkSummary,emptyHTML:bkEmpty,resultNote:bkResultNote,
+      matches:bkMatches,score:bkScore,optState:tkOptState,summaryChips:bkSummary,emptyHTML:bkEmpty,resultNote:bkResultNote,recTag:bkRecTag,
       support:null
     },
     paketbox:{
@@ -2133,9 +2139,13 @@
         +'</span>'
       +'</a>';
     }
+    /* Optional pill in its own row at the bottom of the card: same position at every screen width,
+       and the image/text row above stays exactly as it is. */
+    var tagTxt=CAT.recTag?CAT.recTag(p,a):"";
     return '<a class="advisor__rec"'+iv+' href="'+BASE+p.url+'" target="_blank" rel="noopener">'
       +'<div class="advisor__rec-top">'+thumb
         +'<span class="advisor__rec-head">'+name+price+'</span>'+chev+'</div>'
+      +(tagTxt?'<span class="advisor__rec-tag">'+esc(tagTxt)+'</span>':'')
     +'</a>';
   }
   function renderResult(){
