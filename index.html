@@ -701,7 +701,7 @@
     access:{q:"Wie möchten Sie schlüssellos öffnen?",en:"Keyless entry — multiple choice. App is always included.",type:"multi",vis:function(a){return a.bau!=="bus"&&a.combo!=="briefkasten";},opts:[
       {v:"rfid",ol:"RFID-Karte / -Chip",od:"Transponder"},
       {v:"pin",ol:"PIN-Code",od:"Zahlencode am Gerät",media:"video"},
-      {v:"fingerprint",ol:"Fingerabdruck",od:"nur Niko",media:"video"},
+      {v:"fingerprint",ol:"Fingerabdruck",od:"Niko",media:"video"},
       {v:"face",ol:"Gesichtserkennung",od:"SDM10",media:"video"}]},
     label:{q:"Wie soll der Name angezeigt werden?",type:"single",req:true,vis:function(a){return a.bau!=="bus"&&!(a.combo==="briefkasten"||a.combo==="paketbox");},opts:[
       {v:"laser",ol:"Lasergraviertes Namensschild",od:"jederzeit wechselbar"},
