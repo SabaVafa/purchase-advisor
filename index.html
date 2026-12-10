@@ -993,7 +993,7 @@
     schild:{q:"Wie soll der Name angezeigt werden?",type:"single",req:true,vis:function(a){return a.bauform!=="zaun";},opts:[
       {v:"laser",ol:"Lasergraviertes Namensschild",od:"jederzeit wechselbar"},
       {v:"paper",ol:"Namensschild mit Papiereinleger",od:"jederzeit wechselbar"},
-      {v:"ohne",ol:"Ohne Gravur",od:"schlicht, ohne Namensschild"}]},
+      {v:"ohne",ol:"Ungraviert",od:"schlicht & zeitlos"}]},
     farbe:{q:"Welche Farbe oder Oberfläche?",type:"single",req:true,vis:function(a){return a.bauform!=="zaun";},disc:function(a){return spFinishSplits(a,["anthrazit","edelstahl","schwarz","weiss","grau","eisenglimmer","holz","wunsch"]);},opts:[
       {v:"anthrazit",ol:"Anthrazit",od:"RAL 7016",sw:"#383E42"},
       {v:"edelstahl",ol:"Edelstahl",od:"gebürstet, natur",sw:"#b7bbb4"},
