@@ -317,6 +317,9 @@
     font-size:var(--text-body-sm);line-height:1.55;color:var(--ink-72)}
   .advisor__note-ico{flex:0 0 auto;width:20px;height:20px;color:var(--teal);margin-top:1px}
   .advisor__note strong{color:var(--teal);font-weight:700}
+  /* Info toggle on an option card (e.g. Zaunmontage) + the hint it reveals below the options */
+  .advisor__opt-info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:6px;color:var(--teal);vertical-align:middle}
+  .advisor__opt-infobox{margin-top:var(--sp-3)}
 
   /* Nav */
   .advisor__nav{display:flex;align-items:center;justify-content:space-between;margin-top:var(--sp-5);gap:12px 16px;flex-wrap:wrap}
@@ -689,7 +692,7 @@
       {v:"3",ol:"3 Parteien",od:"Dreifamilienhaus"},
       {v:"4",ol:"4 und mehr Parteien",od:"Mehrfamilienhaus"},
       {v:"many",ol:"Flexibel",od:"Großobjekt · modular für 1–500 Parteien"}]},
-    bauform:{q:"Wie soll montiert werden?",type:"single",req:true,vis:function(a){return a.combo==="briefkasten"&&(a.parties==="1"||a.parties==="2");},opts:[
+    bauform:{q:"Wie soll der Briefkasten montiert werden?",type:"single",req:true,vis:function(a){return a.combo==="briefkasten"&&(a.parties==="1"||a.parties==="2");},opts:[
       {v:"wand",ol:"Aufputz",od:"an die Wand montiert"},
       {v:"stand",ol:"Freistehend",od:"mit Standfuß"}]},
     station:{q:"Welche Türstation soll integriert sein?",type:"single",req:true,vis:function(a){return a.combo==="briefkasten"&&(a.parties==="1"||a.parties==="2");},opts:[
@@ -969,11 +972,11 @@
 
   /* ---------- BRIEFKASTEN QUIZ ---------- */
   var BK_STEPS={
-    bauform:{q:"Wie soll montiert werden?",type:"single",vis:function(){return true;},opts:[
+    bauform:{q:"Wie soll der Briefkasten montiert werden?",type:"single",vis:function(){return true;},opts:[
       {v:"wand",ol:"Aufputz",od:"an die Wand montiert"},
       {v:"stand",ol:"Freistehend",od:"mit Standfuß"},
       {v:"unterputz",ol:"Unterputz",od:"bündig in Wand/Mauer integriert"},
-      {v:"zaun",ol:"Zaunmontage",od:"an Zaun montiert"}]},
+      {v:"zaun",ol:"Zaunmontage",od:"am Zaun / im Zaun",cnt:"39 Modelle / 2 Modelle",info:"Emma und Emma&nbsp;2 werden in den Zaun eingebaut – die Befestigung ist dabei. 39 weitere Briefkästen montieren Sie am Zaun: Wählen Sie dafür auf der Produktseite im Konfigurator die <strong>Zaunbefestigung</strong> (gegen Aufpreis)."}]},
     fach:{q:"Für wie viele Wohneinheiten / Briefkastenfächer?",en:"How many parties / mailbox compartments?",type:"single",req:true,vis:function(){return true;},opts:[
       {v:"1",ol:"1 Partei",od:"Einfamilienhaus"},
       {v:"2",ol:"2 Parteien",od:"Zweifamilienhaus"},
@@ -981,7 +984,7 @@
       {v:"4",ol:"4–6 Parteien",od:"Mehrfamilienhaus (bis 6 Fächer)"},
       {v:"many",ol:"7–15 Parteien",od:"Großobjekt · Briefkastenanlage nach Maß"}]},
     combo:{q:"Briefkasten einzeln oder mit Klingel/Sprechanlage?",type:"single",req:true,vis:function(){return true;},opts:[
-      {v:"none",ol:"Eigenständiger Briefkasten",od:"ohne Klingel oder Sprechanlage"},
+      {v:"none",ol:"Eigenständiger Briefkasten",od:"für Ihre Post"},
       {v:"funk",ol:"Mit Funkklingel",od:"kabellos – kein Kabel nötig"},
       {v:"sprech",ol:"Mit Video-Türsprechanlage",od:"kabelgebunden · IP-Video & App"}]},
     zeitung:{q:"Mit Zeitungsfach?",type:"single",vis:function(){return true;},opts:[
@@ -1448,7 +1451,7 @@
     return emptyCard(hint);
   }
   function bkResultNote(a){
-    if(a.bauform==="zaun")return '<div class="advisor__note"><svg class="advisor__note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>Wandbriefkästen wie Siebert, Albrecht oder Hermann montieren Sie mit der <strong>Zaunbefestigung für Briefkästen</strong> (gegen Aufpreis) am Zaun. Für Emma und Emma&nbsp;2 ist die Zaunmontage schon vorgesehen.</span></div>';
+    if(a.bauform==="zaun")return '<div class="advisor__note"><svg class="advisor__note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>Emma und Emma&nbsp;2 sind fest für die Zaunmontage gebaut. Über 40 weitere Briefkästen – etwa Siebert, Albrecht oder Hermann – montieren Sie mit der <strong>Zaunbefestigung für Briefkästen</strong> (gegen Aufpreis) am Zaun.</span></div>';
     return "";
   }
 
@@ -1911,7 +1914,8 @@
     var sub = stt.off
       ? '<span class="advisor__opt-note">'+esc(stt.note||"")+(stt.swap?' · <span class="advisor__opt-switch" data-swap="1">wechseln?</span>':'')+'</span>'
       : (o.od?'<span class="advisor__opt-sub">'+esc(o.od)+'</span>':'');
-    var badge = (!stt.off&&stt.count)?'<span class="advisor__opt-count">'+stt.count+(stt.count===1?' Modell':' Modelle')+'</span>':'';
+    var info = o.info?'<span class="advisor__opt-info" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span>':'';
+    var badge = o.cnt?'<span class="advisor__opt-count">'+esc(o.cnt)+info+'</span>':((!stt.off&&stt.count)?'<span class="advisor__opt-count">'+stt.count+(stt.count===1?' Modell':' Modelle')+'</span>':'');
     var body = '<span class="advisor__opt-label">'+esc(o.ol)+'</span>'+sub+badge;
     var isSteel=o.v==="edelstahl";
     var swatch=o.sw?'<span class="advisor__swatch'+(isSteel?' advisor__swatch--steel':'')+(/ral-farbe/.test(o.sw)?' advisor__swatch--wheel':'')+'"'+(isSteel?'':' style="background:'+o.sw+'"')+' aria-hidden="true"></span>':'';
@@ -1982,8 +1986,9 @@
        first pick. */
     var emptyMulti  = multi && !st.req && (av[id]||[]).length===0;
     var emptySingle = !multi && !st.req && cur==null;
-    var nextLbl = isLast ? "Empfehlung anzeigen" : ((emptyMulti||emptySingle) ? "Überspringen" : "Weiter");
+    var nextLbl = isLast ? "Empfehlung anzeigen" : "Weiter";
     var lc=liveCount(av);
+    var infoBox=''; st.opts.forEach(function(o){ if(o.info){ var oSel=multi?((av[id]||[]).indexOf(o.v)>-1):(cur===o.v); if(oSel) infoBox+='<div class="advisor__note advisor__opt-infobox">'+V2_NOTE_ICO+'<span>'+o.info+'</span></div>'; } });
     var flash=""; state.flash=null;
     quizEl.innerHTML=''
       +'<div class="advisor__step">'
@@ -1993,6 +1998,7 @@
       +(st.help?'<p class="advisor__help">'+esc(st.help)+'</p>':'')
       +(flash?'<p class="advisor__hint advisor__flash">'+esc(flash)+'</p>':'')
       +'<div class="advisor__opts'+(st.opts.some(function(o){return o.sw;})?' advisor__opts--swatch':'')+'" role="group" aria-label="'+esc(st.q)+'">'+opts+'</div>'
+      +infoBox
       +'<div class="advisor__nav">'
         +'<div class="advisor__nav-left">'
           +(pos>0?'<button type="button" class="advisor__back" data-back>'+CHEV+'Zurück</button>':'')
